@@ -10,13 +10,15 @@ O login segue o padrão `nome.sobrenome` (UFPE-ID). Logins antigos, com hífen o
 
 ## Primeiro acesso
 
-O único ponto de entrada é o nó de login **`boivoador0`** (`150.161.151.10`):
+O único ponto de entrada é o nó de login **`boivoador0`** (`172.30.61.10`). Desde a mudança do cluster em novembro de 2026 ele fica numa rede interna da UFPE: **conecte-se primeiro à VPN da UFPE** e depois:
 
 ```bash
+ssh nome.sobrenome@172.30.61.10
+# ou, se a sua rede resolver o nome:
 ssh nome.sobrenome@boivoador0
-# ou, se o nome não resolver na sua rede:
-ssh nome.sobrenome@150.161.151.10
 ```
+
+Os outros nós (`boivoador1–9`) não são acessíveis de fora; o Slurm envia seus jobs para eles.
 
 Use a senha temporária que você recebeu. Se o sistema pedir a troca, siga o prompt; se não pedir, troque assim que entrar:
 

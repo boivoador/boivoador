@@ -6,8 +6,8 @@
 
 | Node | Role | CPU | Physical cores | Slurm CPUs | RAM | GPU | Network |
 |---|---|---|---|---|---|---|---|
-| `boivoador0` | Login (runs no jobs) | 2× Intel Xeon Silver 4310 | 24 | – | 256 GB | – | 1 GbE |
-| `boivoador1–6` | Compute (CPU) | 2× Intel Xeon Gold 6338 (Ice Lake), 2.0 GHz | 64 | 128 | ~2 TB | – | 1 GbE |
+| `boivoador0` | Login (runs no jobs) | 2× Intel Xeon Silver 4310 | 24 | – | 256 GB | – | 10 GbE |
+| `boivoador1–6` | Compute (CPU) | 2× Intel Xeon Gold 6338 (Ice Lake), 2.0 GHz | 64 | 128 | ~2 TB | – | 10 GbE |
 | `boivoador7–8` | Compute (CPU) | 2× Intel Xeon 6756E (Sierra Forest) | 256 | 256 | ~504 GB | – | 10 GbE |
 | `boivoador9` | Compute (GPU) | 2× Intel Xeon Gold 5416S (Sapphire Rapids) | 32 | 64 | ~251 GB | 3× NVIDIA L40S (46 GB VRAM each) | 1 GbE |
 
@@ -35,10 +35,10 @@ See [`examples/07-avx512.sbatch`](../../examples/07-avx512.sbatch).
 
 ### Network
 
-The interconnect is **Ethernet only** (1 GbE on most nodes, 10 GbE on `boivoador7–8`). No InfiniBand is in use. As a result:
+The interconnect is **Ethernet only** (10 GbE on every node except the GPU node `boivoador9`, which has 1 GbE). No InfiniBand is in use. As a result:
 
 - **MPI across several nodes is not enabled.** MPI jobs must use a single node (up to 128 CPUs).
-- Reads and writes to shared storage also go over this network (~110 MB/s per node on 1 GbE).
+- Reads and writes to shared storage also go over this network. All nodes share the storage server's single 10 GbE link (~1.1 GB/s in total); on `boivoador9` a job gets at most ~110 MB/s.
 
 ### Local disk
 

@@ -6,8 +6,8 @@
 
 | Nó | Função | CPU | Núcleos físicos | CPUs no Slurm | RAM | GPU | Rede |
 |---|---|---|---|---|---|---|---|
-| `boivoador0` | Login (não roda jobs) | 2× Intel Xeon Silver 4310 | 24 | – | 256 GB | – | 1 GbE |
-| `boivoador1–6` | Computação (CPU) | 2× Intel Xeon Gold 6338 (Ice Lake), 2,0 GHz | 64 | 128 | ~2 TB | – | 1 GbE |
+| `boivoador0` | Login (não roda jobs) | 2× Intel Xeon Silver 4310 | 24 | – | 256 GB | – | 10 GbE |
+| `boivoador1–6` | Computação (CPU) | 2× Intel Xeon Gold 6338 (Ice Lake), 2,0 GHz | 64 | 128 | ~2 TB | – | 10 GbE |
 | `boivoador7–8` | Computação (CPU) | 2× Intel Xeon 6756E (Sierra Forest) | 256 | 256 | ~504 GB | – | 10 GbE |
 | `boivoador9` | Computação (GPU) | 2× Intel Xeon Gold 5416S (Sapphire Rapids) | 32 | 64 | ~251 GB | 3× NVIDIA L40S (46 GB de VRAM cada) | 1 GbE |
 
@@ -35,10 +35,10 @@ Veja [`examples/07-avx512.sbatch`](../../examples/07-avx512.sbatch).
 
 ### Rede
 
-A interconexão é **somente Ethernet** (1 GbE na maioria dos nós, 10 GbE em `boivoador7–8`). Não há InfiniBand em uso. Consequências:
+A interconexão é **somente Ethernet** (10 GbE em todos os nós, exceto o nó de GPU `boivoador9`, que tem 1 GbE). Não há InfiniBand em uso. Consequências:
 
 - **MPI entre vários nós não está habilitado.** Jobs MPI devem usar um único nó (até 128 CPUs).
-- A leitura e escrita no armazenamento compartilhado também passam por essa rede (~110 MB/s por nó em 1 GbE).
+- A leitura e escrita no armazenamento compartilhado também passam por essa rede. Todos os nós dividem o único link de 10 GbE do servidor de armazenamento (~1,1 GB/s no total); no `boivoador9` um job tem no máximo ~110 MB/s.
 
 ### Disco local
 

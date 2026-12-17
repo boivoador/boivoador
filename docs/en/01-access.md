@@ -10,13 +10,15 @@ Logins follow the `firstname.lastname` pattern (UFPE-ID). Old logins with a hyph
 
 ## First login
 
-The only entry point is the login node **`boivoador0`** (`150.161.151.10`):
+The only entry point is the login node **`boivoador0`** (`172.30.61.10`). Since the cluster moved in November 2026 it is on a UFPE internal network: **connect to the UFPE VPN first**, then:
 
 ```bash
+ssh firstname.lastname@172.30.61.10
+# or, if your network resolves the name:
 ssh firstname.lastname@boivoador0
-# or, if the name doesn't resolve on your network:
-ssh firstname.lastname@150.161.151.10
 ```
+
+The other nodes (`boivoador1–9`) can't be reached from outside; Slurm sends your jobs to them.
 
 Use the temporary password you were given. If you are prompted to change it, follow the prompt; otherwise change it right away:
 
