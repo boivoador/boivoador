@@ -12,7 +12,7 @@ O **Boi Voador** é o cluster de computação de alto desempenho (HPC) da UFPE, 
 
 | | |
 |---|---|
-| Nó de login | `boivoador0` (`150.161.151.10`) |
+| Nó de login | `boivoador0` (`172.30.61.10`, via VPN da UFPE) |
 | Nós de computação | 9: 8 de CPU (`boivoador1–8`) e 1 de GPU (`boivoador9`) |
 | Total | 928 núcleos físicos, 1.344 CPUs no Slurm, ~13 TiB de RAM, 3× NVIDIA L40S |
 | Sistema operacional | Ubuntu Server 22.04 LTS |
@@ -23,7 +23,7 @@ O **Boi Voador** é o cluster de computação de alto desempenho (HPC) da UFPE, 
 ### Início rápido
 
 ```bash
-ssh nome.sobrenome@boivoador0            # 1. entre no nó de login
+ssh nome.sobrenome@172.30.61.10          # 1. conecte à VPN da UFPE e entre no nó de login
 passwd                                    # 2. troque a senha temporária
 curl -O https://raw.githubusercontent.com/boivoador/boivoador/main/examples/01-serial.sbatch   # 3. baixe um exemplo
 nano 01-serial.sbatch                     # 4. ajuste o programa e os recursos
@@ -58,7 +58,7 @@ Dúvidas, criação de conta ou suporte técnico: 📧 **hpc.propesqi@ufpe.br**
 
 | | |
 |---|---|
-| Login node | `boivoador0` (`150.161.151.10`) |
+| Login node | `boivoador0` (`172.30.61.10`, through the UFPE VPN) |
 | Compute nodes | 9: 8 CPU nodes (`boivoador1–8`) and 1 GPU node (`boivoador9`) |
 | Total | 928 physical cores, 1,344 Slurm CPUs, ~13 TiB RAM, 3× NVIDIA L40S |
 | Operating system | Ubuntu Server 22.04 LTS |
@@ -69,7 +69,7 @@ Dúvidas, criação de conta ou suporte técnico: 📧 **hpc.propesqi@ufpe.br**
 ### Quick start
 
 ```bash
-ssh firstname.lastname@boivoador0         # 1. log in
+ssh firstname.lastname@172.30.61.10      # 1. connect to the UFPE VPN, then log in
 passwd                                    # 2. change your temporary password
 curl -O https://raw.githubusercontent.com/boivoador/boivoador/main/examples/01-serial.sbatch   # 3. download an example
 nano 01-serial.sbatch                     # 4. adjust program and resources
